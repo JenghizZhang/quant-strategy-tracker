@@ -35,6 +35,8 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run Strategy 2 backtest
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python strategy2.py
 
       - name: Sync Strategy 2 to Notion
